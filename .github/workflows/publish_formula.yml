@@ -66,8 +66,12 @@ jobs:
           inputs: |
             {
               "name": "case-converter",
+              "display_name": "case-converter",
+              "file_name": "case-converter.rb",
+              "class_name": "CaseConverter",
+              "version": ${{ toJSON(github.event.release.tag_name) }},
               "description": "Convert text between case styles: snake_case, camelCase, PascalCase, kebab-case and more.",
-              "license_name": "MIT",
+              "license": "MIT",
               "command_test": "--version",
               "jwt_token": "${{ steps.get-jwt-token.outputs.jwt-token }}"
             }
